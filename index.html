@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth no-js">
+
+<head>
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Muhammad Deni Akbar - Fullstack Developer specializing in modern web applications with clean UI and fast performance.">
+    <meta name="keywords" content="fullstack developer, web developer, next.js, tailwind css, portfolio">
+    <meta name="author" content="Muhammad Deni Akbar">
+    <title>Muhammad Deni Akbar — Fullstack Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            50: '#f7f7f8',
+                            100: '#ececf1',
+                            200: '#d9d9e3',
+                            300: '#c5c5d2',
+                            400: '#acacbe',
+                            500: '#8e8ea0',
+                            600: '#6e6e80',
+                            700: '#4a4a5a',
+                            800: '#1a1a2e',
+                            900: '#0f0f1a',
+                            950: '#08080f',
+                        },
+                        accent: {
+                            DEFAULT: '#60a5fa',
+                            light: '#93c5fd',
+                            dark: '#3b82f6',
+                            muted: 'rgba(96, 165, 250, 0.1)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased">
+
+    <div class="noise-overlay"></div>
+
+    <div class="gradient-mesh"></div>
+
+    <nav id="navbar" class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 group">
+                <span class="text-white font-bold text-base tracking-tight">awakdeni<span
+                        class="text-accent">.dev</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-dark-400 hover:text-white text-sm transition-colors">Tentang</a>
+                <a href="#skills" class="nav-link text-dark-400 hover:text-white text-sm transition-colors">Keahlian</a>
+                <a href="#projects" class="nav-link text-dark-400 hover:text-white text-sm transition-colors">Projek</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="mobileToggle" class="md:hidden text-dark-400 hover:text-white p-2 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileMenuOverlay"
+        class="fixed inset-0 bg-black/60 z-40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <div id="mobileMenu"
+        class="mobile-menu fixed top-0 right-0 bottom-0 w-72 bg-dark-900/98 backdrop-blur-xl z-50 border-l border-white/5">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <span class="text-white font-semibold text-sm">Menu</span>
+                <button id="mobileClose" class="text-dark-400 hover:text-white p-1 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-1">
+                <a href="#about"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-lg text-dark-300 hover:text-white hover:bg-white/5 text-sm transition-all">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    Tentang Saya
+                </a>
+                <a href="#skills"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-lg text-dark-300 hover:text-white hover:bg-white/5 text-sm transition-all">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                    Keahlian
+                </a>
+                <a href="#projects"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-lg text-dark-300 hover:text-white hover:bg-white/5 text-sm transition-all">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    Projek
+                </a>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/5">
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/awakdeni" target="_blank"
+                        class="social-icon text-dark-500 hover:text-accent">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/awakdeni" target="_blank"
+                        class="social-icon text-dark-500 hover:text-accent">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="hero" class="relative min-h-screen flex items-center z-10 overflow-hidden">
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-[-1] opacity-60"></canvas>
+        <div class="max-w-6xl mx-auto px-6 w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+
+                    <h1
+                        class="reveal text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6 text-center lg:text-left">
+                        <span class="text-white">Muhammad</span><br>
+                        <span class="text-white">Deni </span><span class="text-accent">Akbar</span>
+                    </h1>
+
+                    <div class="reveal mb-6 flex justify-center lg:justify-start">
+                        <p class="font-mono text-sm text-accent/80 flex items-center gap-2">
+                            <span class="text-dark-500">&lt;</span>
+                            <span id="typedRole" class="typed-text"></span>
+                            <span class="text-dark-500">/&gt;</span>
+                        </p>
+                    </div>
+
+                    <p
+                        class="reveal text-dark-400 text-base leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        Saya seorang <span class="text-white">Fullstack Developer</span> yang ahli dalam membangun
+                        aplikasi web modern menggunakan <span class="text-accent font-medium">Next.js</span>, <span
+                            class="text-accent font-medium">Tailwind CSS</span>, dan <span
+                            class="text-accent font-medium">Laravel</span> untuk performa maksimal.
+                    </p>
+
+                    <div class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects"
+                            class="magnetic btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-dark-950 font-semibold text-sm hover:bg-accent-light transition-colors">
+                            Lihat Projek
+                            <i data-lucide="arrow-right" class="w-4 h-4 pointer-events-none"></i>
+                        </a>
+                    </div>
+
+                    <div
+                        class="reveal flex items-center justify-center lg:justify-start gap-5 mt-10 pt-8 border-t border-white/5">
+                        <a href="https://github.com/awakdeni" target="_blank"
+                            class="magnetic social-icon text-dark-500 hover:text-accent flex items-center justify-center p-2" aria-label="GitHub">
+                            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/awakdeni" target="_blank"
+                            class="magnetic social-icon text-dark-500 hover:text-accent flex items-center justify-center p-2" aria-label="Instagram">
+                            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:awakdeni@mail.com" class="magnetic social-icon text-dark-500 hover:text-accent flex items-center justify-center p-2"
+                            aria-label="Email">
+                            <i data-lucide="mail" class="w-5 h-5 pointer-events-none"></i>
+                        </a>
+                        <a href="https://www.google.com/maps?ll=0.118191,99.88055&z=19&hl=id-ID&gl=US&mapclient=apiv3&cid=216913600900496775"
+                            target="_blank" class="magnetic social-icon text-dark-500 hover:text-accent flex items-center justify-center p-2" aria-label="Lokasi">
+                            <i data-lucide="map-pin" class="w-5 h-5 pointer-events-none"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+                    <div class="reveal float relative">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 parallax-elem" data-speed="0.1">
+                            <div class="absolute inset-0 rounded-full border border-accent/10"></div>
+                            <div class="absolute inset-3 rounded-full border border-accent/5"></div>
+                            <div class="absolute inset-6 rounded-full overflow-hidden border-2 border-white/10">
+                                <img src="assets/PP.png" alt="Muhammad Deni" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute top-4 right-8 w-2 h-2 rounded-full bg-accent/40"></div>
+                            <div class="absolute bottom-12 left-2 w-1.5 h-1.5 rounded-full bg-purple-400/30"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== Infinite Marquee ====== -->
+        <div class="marquee-container absolute bottom-0 left-0 py-4 bg-white/[0.02] border-t border-white/5 overflow-hidden flex items-center z-20 w-full">
+            <div class="marquee-content flex items-center shrink-0">
+                <div class="flex items-center gap-8 px-4 font-mono text-sm uppercase tracking-widest text-dark-400">
+                    <span><span class="text-accent">🚀</span> FULLSTACK DEVELOPER</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">🎨</span> UI/UX ENTHUSIAST</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">⚡</span> FAST PERFORMANCE</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">💻</span> CLEAN CODE</span>
+                    <span class="text-dark-600">•</span>
+                </div>
+                <div class="flex items-center gap-8 px-4 font-mono text-sm uppercase tracking-widest text-dark-400">
+                    <span><span class="text-accent">🚀</span> FULLSTACK DEVELOPER</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">🎨</span> UI/UX ENTHUSIAST</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">⚡</span> FAST PERFORMANCE</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">💻</span> CLEAN CODE</span>
+                    <span class="text-dark-600">•</span>
+                </div>
+                <div class="flex items-center gap-8 px-4 font-mono text-sm uppercase tracking-widest text-dark-400">
+                    <span><span class="text-accent">🚀</span> FULLSTACK DEVELOPER</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">🎨</span> UI/UX ENTHUSIAST</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">⚡</span> FAST PERFORMANCE</span>
+                    <span class="text-dark-600">•</span>
+                    <span><span class="text-accent">💻</span> CLEAN CODE</span>
+                    <span class="text-dark-600">•</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="relative z-10 py-24 lg:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-divider mb-24"></div>
+
+            <div class="grid lg:grid-cols-5 gap-16">
+                <div class="lg:col-span-2">
+                    <div class="reveal text-center lg:text-left">
+                        <p class="text-accent text-xs font-mono tracking-wider uppercase mb-3">01 — Tentang</p>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight">
+                            Tentang<br class="hidden lg:block"> Saya
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-6">
+                    <p class="reveal text-dark-300 text-base leading-relaxed">
+                        Saya seorang <span class="text-white font-medium">fullstack developer</span> yang fokus
+                        membangun aplikasi web modern dengan tampilan yang clean dan performa yang cepat. Saya terbiasa
+                        menggunakan <span class="text-accent">Next.js</span> dan <span class="text-accent">Tailwind
+                            CSS</span> untuk frontend yang reaktif, serta <span class="text-accent">Laravel</span>
+                        sebagai backend yang tangguh untuk menciptakan sistem yang efisien dan scalable.
+                    </p>
+
+                    <p class="reveal text-dark-400 text-base leading-relaxed">
+                        Bagi saya, programming bukan sekadar menulis kode — melainkan tentang memecahkan masalah dan
+                        menciptakan pengalaman digital yang berdampak. Setiap proyek yang saya kerjakan selalu
+                        berorientasi pada kualitas, baik dari sisi performa maupun user experience.
+                    </p>
+
+                    <div class="reveal grid sm:grid-cols-2 gap-4 pt-6">
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
+                                <span class="text-xs text-dark-500 uppercase tracking-wider">Lokasi</span>
+                            </div>
+                            <p class="text-white text-sm font-medium">Pasaman Barat, Indonesia</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-accent"></i>
+                                <span class="text-xs text-dark-500 uppercase tracking-wider">Fokus</span>
+                            </div>
+                            <p class="text-white text-sm font-medium">Fullstack Development</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="globe" class="w-4 h-4 text-accent"></i>
+                                <span class="text-xs text-dark-500 uppercase tracking-wider">Bahasa</span>
+                            </div>
+                            <p class="text-white text-sm font-medium">Indonesia, English</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="zap" class="w-4 h-4 text-accent"></i>
+                                <span class="text-xs text-dark-500 uppercase tracking-wider">Status</span>
+                            </div>
+                            <p class="text-white text-sm font-medium flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Open to Work
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="relative z-10 py-24 lg:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-divider mb-24"></div>
+            <div class="reveal mb-16">
+                <p class="text-accent text-xs font-mono tracking-wider uppercase mb-3">02 — Keahlian</p>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-4">
+                    Tech Stack
+                </h2>
+                <p class="text-dark-400 text-base max-w-xl">
+                    Teknologi dan tools yang saya gunakan sehari-hari untuk membangun produk digital yang berkualitas.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-12 reveal">
+                <button onclick="filterSkills('all')"
+                    class="category-pill active px-4 py-2 rounded-lg text-xs font-medium border border-white/10 text-dark-400 hover:text-white transition-all"
+                    data-category="all">
+                    Semua
+                </button>
+                <button onclick="filterSkills('frontend')"
+                    class="category-pill px-4 py-2 rounded-lg text-xs font-medium border border-white/10 text-dark-400 hover:text-white transition-all"
+                    data-category="frontend">
+                    Frontend
+                </button>
+                <button onclick="filterSkills('backend')"
+                    class="category-pill px-4 py-2 rounded-lg text-xs font-medium border border-white/10 text-dark-400 hover:text-white transition-all"
+                    data-category="backend">
+                    Backend
+                </button>
+                <button onclick="filterSkills('mobile')"
+                    class="category-pill px-4 py-2 rounded-lg text-xs font-medium border border-white/10 text-dark-400 hover:text-white transition-all"
+                    data-category="mobile">
+                    Mobile
+                </button>
+                <button onclick="filterSkills('tools')"
+                    class="category-pill px-4 py-2 rounded-lg text-xs font-medium border border-white/10 text-dark-400 hover:text-white transition-all"
+                    data-category="tools">
+                    Tools & Design
+                </button>
+            </div>
+
+            <div id="skillsGrid"
+                class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 stagger-children">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="relative z-10 py-24 lg:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-divider mb-24"></div>
+            <div class="reveal mb-16">
+                <p class="text-accent text-xs font-mono tracking-wider uppercase mb-3">03 — Projek</p>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-4">
+                    Projek Terpilih
+                </h2>
+                <p class="text-dark-400 text-base max-w-xl">
+                    Beberapa proyek terbaik yang telah saya kerjakan, menampilkan kemampuan fullstack development.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div
+                    class="glow-card project-card group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 transition-all duration-500">
+                    <div class="aspect-video overflow-hidden parallax-container">
+                        <img src="assets/Project/SMM Panel.jpg" alt="SMM Panel"
+                            class="parallax-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-speed="0.05">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-end mb-4">
+                            <a href="#" class="text-dark-500 hover:text-accent transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-white font-bold text-xl mb-3">SMM Panel Platform</h3>
+                        <p class="text-dark-400 text-sm leading-relaxed mb-6">
+                            Platform Social Media Marketing yang komprehensif dengan sistem manajemen layanan otomatis,
+                            integrasi API, dan dashboard user yang intuitif.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Next.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Laravel</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Tailwind</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Framer Motion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glow-card project-card group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 transition-all duration-500">
+                    <div class="aspect-video overflow-hidden parallax-container">
+                        <img src="assets/Project/Topup Game.jpg" alt="Topup Game"
+                            class="parallax-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-speed="0.05">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-end mb-4">
+                            <a href="#" class="text-dark-500 hover:text-accent transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-white font-bold text-xl mb-3">Game Topup Store</h3>
+                        <p class="text-dark-400 text-sm leading-relaxed mb-6">
+                            Toko top-up game dan voucher digital dengan sistem pembayaran otomatis, pengecekan ID pemain
+                            secara realtime, dan proses instan.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Next.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Laravel</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Tailwind</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-dark-400 text-xs">Framer Motion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex justify-center mt-10">
+                <a href="https://github.com/awakdeni" target="_blank"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-dark-300 font-medium text-sm hover:border-accent/20 hover:text-accent transition-all">
+                    Lihat semua di GitHub
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer class="relative z-10 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-dark-400 text-sm">awakdeni<span class="text-accent">.dev</span></span>
+                </div>
+
+                <div class="flex items-center gap-8">
+                    <a href="#about" class="text-dark-500 hover:text-dark-300 text-sm transition-colors">Tentang</a>
+                    <a href="#skills" class="text-dark-500 hover:text-dark-300 text-sm transition-colors">Keahlian</a>
+                    <a href="#projects" class="text-dark-500 hover:text-dark-300 text-sm transition-colors">Projek</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/awakdeni" target="_blank"
+                        class="social-icon text-dark-600 hover:text-accent" aria-label="GitHub">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/awakdeni" target="_blank"
+                        class="social-icon text-dark-600 hover:text-accent" aria-label="Instagram">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5 text-center">
+                <p class="text-dark-600 text-xs">
+                    &copy; <span id="currentYear"></span> Muhammad Deni . Dibuat dengan
+                    <span class="text-red-400">&hearts;</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
