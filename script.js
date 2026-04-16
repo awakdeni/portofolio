@@ -17,7 +17,7 @@ const skills = [
     { name: 'React', icon: 'assets/skill/React.png', category: 'frontend' },
     { name: 'Vue.js', icon: 'assets/skill/Vue.js.png', category: 'frontend' },
     { name: 'Nuxt JS', icon: 'assets/skill/Nuxt JS.png', category: 'frontend' },
-    { name: 'Tailwind CSS', icon: 'assets/skill/Tailwind CSS.png', category: 'frontend' },
+    { name: 'Tailwind', icon: 'assets/skill/Tailwind CSS.png', category: 'frontend' },
     { name: 'Bootstrap', icon: 'assets/skill/Bootstrap.png', category: 'frontend' },
     { name: 'TypeScript', icon: 'assets/skill/TypeScript.png', category: 'frontend' },
     { name: 'Vite.js', icon: 'assets/skill/Vite.js.png', category: 'frontend' },
@@ -81,41 +81,124 @@ function initScrollAnimations() {
     }
 }
 
-// ====== Render Skills ======
-function renderSkills(filter = 'all') {
-    const grid = document.getElementById('skillsGrid');
-    if (!grid) return;
+// ====== Render Skills (Mind-Map Version) ======
+function renderSkills() {
+    const leftContainer = document.getElementById('skills-left');
+    const rightContainer = document.getElementById('skills-right');
+    const centerNode = document.querySelector('.skills-center-node');
+    if (!leftContainer || !rightContainer || !centerNode) return;
 
-    const filtered = filter === 'all' ? skills : skills.filter(s => s.category === filter);
+    // Select skills for mind-map (6 for each side)
+    const leftSkills = [
+        { name: 'Next.js', icon: 'assets/skill/nextjs-icon.png' },
+        { name: 'React', icon: 'assets/skill/React.png' },
+        { name: 'Flutter', icon: 'assets/skill/Flutter.png' },
+        { name: 'TypeScript', icon: 'assets/skill/TypeScript.png' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+        { name: 'Tailwind', icon: 'assets/skill/Tailwind CSS.png' },
+    ];
 
-    grid.innerHTML = filtered.map((skill) => `
-        <div class="skill-card glow-card p-4 rounded-xl bg-dark-900 border border-white/5 flex flex-col items-center gap-3 text-center transition-all">
-            <div class="w-10 h-10 flex items-center justify-center">
-                <img src="${skill.icon}" alt="${skill.name}" class="w-8 h-8 object-contain">
-            </div>
-            <span class="text-dark-300 text-xs font-medium">${skill.name}</span>
+    const rightSkills = [
+        { name: 'Laravel', icon: 'assets/skill/Laravel.png' },
+        { name: 'Python', icon: 'assets/skill/Python.png' },
+        { name: 'Kotlin', icon: 'assets/skill/Kotlin.png' },
+        { name: 'Figma', icon: 'assets/skill/Figma.png' },
+        { name: 'Bootstrap', icon: 'assets/skill/Bootstrap.png' },
+        { name: 'Vue.js', icon: 'assets/skill/Vue.js.png' },
+    ];
+
+
+    const renderItem = (skill, side) => `
+        <div class="skill-node reveal" data-skill="${skill.name}" data-side="${side}">
+            <img src="${skill.icon}" alt="${skill.name}">
         </div>
-    `).join('');
+    `;
 
-    try {
-        animate(
-            ".skill-card",
-            { opacity: 1, y: 0 },
-            { delay: stagger(0.04), duration: 0.6, easing: [0.16, 1, 0.3, 1] }
-        );
-    } catch (e) {
-        grid.querySelectorAll('.skill-card').forEach(el => el.style.opacity = "1");
-    }
+    leftContainer.innerHTML = leftSkills.map(s => renderItem(s, 'left')).join('');
+    rightContainer.innerHTML = rightSkills.map(s => renderItem(s, 'right')).join('');
+
+    // Re-trigger animations for the new elements
+    setTimeout(() => {
+        // Animate them
+        const newReveals = document.querySelectorAll(".skill-node.reveal");
+        newReveals.forEach((el, idx) => {
+            animate(el, { opacity: 1, y: 0 }, { delay: idx * 0.05, duration: 0.6 });
+        });
+
+        // Initial drawing of lines - run multiple times to catch animation frames
+        drawConnections();
+        setTimeout(drawConnections, 100);
+        setTimeout(drawConnections, 300);
+        setTimeout(drawConnections, 600);
+        setTimeout(drawConnections, 1000);
+    }, 100);
 }
 
-// ====== Filter Skills ======
-window.filterSkills = (category) => {
-    const pills = document.querySelectorAll('.category-pill');
-    pills.forEach(pill => {
-        pill.classList.toggle('active', pill.dataset.category === category);
+// ====== Draw SVG Connections ======
+function drawConnections() {
+    const svg = document.getElementById('skills-lines');
+    const centerNode = document.querySelector('.skills-center-node');
+    if (!svg || !centerNode) return;
+
+    // Clear existing lines
+    svg.innerHTML = '';
+
+    // SVG lines are now enabled for all screen sizes
+    // if (window.innerWidth < 768) return;
+
+    const svgRect = svg.getBoundingClientRect();
+    const centerRect = centerNode.getBoundingClientRect();
+
+    // Center point of the skills center node relative to SVG
+    const cx = centerRect.left - svgRect.left + centerRect.width / 2;
+    const cy = centerRect.top - svgRect.top + centerRect.height / 2;
+
+    const skillNodes = document.querySelectorAll('.skill-node');
+    skillNodes.forEach((node) => {
+        const nodeRect = node.getBoundingClientRect();
+        const side = node.dataset.side;
+
+        // Connection point on the skill node (exact center)
+        const nx = nodeRect.left - svgRect.left + nodeRect.width / 2;
+        const ny = nodeRect.top - svgRect.top + nodeRect.height / 2;
+
+        // Connection point on the center node (side edges)
+        const startX = side === 'left'
+            ? centerRect.left - svgRect.left
+            : centerRect.right - svgRect.left;
+        const startY = cy;
+
+        // Create Bezier curve
+        // The control point should move horizontal then curve
+        const cp1x = startX + (side === 'left' ? -40 : 40);
+        const cp2x = nx + (side === 'left' ? 40 : -40);
+
+        const d = `M ${startX} ${startY} C ${cp1x} ${startY}, ${cp2x} ${ny}, ${nx} ${ny}`;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", "connection-line");
+        path.id = `line-${node.dataset.skill.replace(/\s+/g, '-')}`;
+
+        svg.appendChild(path);
+
+        // Hover effect linkage
+        node.addEventListener('mouseenter', () => path.classList.add('active'));
+        node.addEventListener('mouseleave', () => path.classList.remove('active'));
     });
-    renderSkills(category);
+}
+
+// Window resize handler for connections
+window.addEventListener('resize', () => {
+    requestAnimationFrame(drawConnections);
+});
+
+// Update window.filterSkills to do nothing or fallback
+window.filterSkills = (category) => {
+    // We can either keep grid for filters or just scroll to skills
+    console.log("Filters disabled in Mind-Map view");
 };
+
 
 // ====== Navbar Scroll Effect ======
 const navbar = document.getElementById('navbar');
@@ -225,13 +308,13 @@ function initInteractiveUI() {
             const centerX = rect.left + rect.width / 2;
             const centerY = rect.top + rect.height / 2;
             const maxDist = 15; // Strength of the magnetic pull
-            
+
             const distX = ((e.clientX - centerX) / (rect.width / 2)) * maxDist;
             const distY = ((e.clientY - centerY) / (rect.height / 2)) * maxDist;
-            
+
             el.style.transform = `translate(${distX}px, ${distY}px)`;
         });
-        
+
         el.addEventListener("mouseleave", () => {
             el.style.transform = `translate(0px, 0px)`;
             // Wait for transition to reset the element
@@ -247,7 +330,7 @@ function initInteractiveUI() {
             document.querySelectorAll(".parallax-img").forEach(img => {
                 const speed = parseFloat(img.getAttribute("data-speed")) || 0.1;
                 const rect = img.parentElement.getBoundingClientRect();
-                
+
                 // Only process visible elements
                 if (rect.top <= window.innerHeight && rect.bottom >= 0) {
                     const centerOffset = window.innerHeight / 2 - (rect.top + rect.height / 2);
@@ -265,14 +348,14 @@ function initInteractiveUI() {
             const centerY = rect.height / 2;
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
-            
+
             // Limit the maximum tilt angle (in degrees)
-            const maxRotation = 10; 
+            const maxRotation = 10;
             const rotateY = ((mouseX - centerX) / centerX) * maxRotation;
             const rotateX = -((mouseY - centerY) / centerY) * maxRotation;
-            
+
             // Use extremely fast transition for real-time tracking
-            card.style.transition = 'transform 0.1s ease-out'; 
+            card.style.transition = 'transform 0.1s ease-out';
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
         });
 
@@ -329,7 +412,7 @@ function initParticles() {
     let fontSize = window.innerWidth > 768 ? 16 : 12;
     let columns = Math.floor(width / fontSize);
     let drops = [];
-    
+
     // Initialize drops
     for (let x = 0; x < columns; x++) {
         drops[x] = Math.random() * -100;
@@ -358,19 +441,19 @@ function initParticles() {
             for (let j = 0; j < trailLength; j++) {
                 const textY = (drops[i] - j) * fontSize;
                 if (textY < 0 || textY > height + fontSize) continue;
-                
+
                 const char = characters.charAt(Math.floor(Math.random() * characters.length));
-                
+
                 const alpha = 1 - (j / trailLength);
                 if (j === 0) {
                     ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
                 } else {
                     ctx.fillStyle = `rgba(96, 165, 250, ${alpha * 0.5})`;
                 }
-                
+
                 ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
                 ctx.textAlign = 'center';
-                ctx.fillText(char, i * fontSize + fontSize/2, textY);
+                ctx.fillText(char, i * fontSize + fontSize / 2, textY);
             }
 
             if (drops[i] * fontSize > height && Math.random() > 0.98) {

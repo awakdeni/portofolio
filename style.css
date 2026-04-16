@@ -98,16 +98,144 @@ body {
 
 /* Redundant CSS transitions removed - handled by Motion JS */
 
-/* ====== Skill Card ====== */
+.skills-center-node span {
+    font-weight: 600 !important;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
 .skill-card {
-    background-color: transparent !important; /* Managed by tailwind class */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Skill card is combined with glow-card, override default hover to reduce conflicts */
 .skill-card:hover {
     transform: translateY(-4px);
     border-color: rgba(96, 165, 250, 0.3);
 }
+
+/* ====== Mind-Map Tech Stack ====== */
+.skills-mindmap-container {
+    perspective: 1200px;
+}
+
+.skills-center-node {
+    position: relative;
+    z-index: 10;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skills-center-node span {
+    font-weight: 600 !important;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+.skill-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: transparent;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.skill-node:hover {
+    transform: scale(1.25);
+}
+
+.skill-node img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: opacity(0.8) drop-shadow(0 0 10px rgba(96, 165, 250, 0));
+    transition: all 0.3s ease;
+}
+
+.skill-node:hover img {
+    filter: opacity(1) drop-shadow(0 0 15px rgba(96, 165, 250, 0.4));
+}
+
+.skill-node span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #acacbe;
+    transition: color 0.3s ease;
+}
+
+.skill-node:hover span {
+    color: #fff;
+}
+
+
+
+/* Connections SVG */
+#skills-lines {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.connection-line {
+    fill: none;
+    stroke: rgba(96, 165, 250, 0.15);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.skill-node:hover + .connection-line,
+#skills-lines path.active {
+    stroke: rgba(96, 165, 250, 0.8);
+    stroke-width: 2.5;
+}
+
+
+
+/* Responsivitas - Paksa Horisontal */
+@media (max-width: 768px) {
+    .skills-mindmap-container {
+        padding: 2rem 0.5rem !important;
+        min-height: 450px !important;
+    }
+    
+    .skills-center-node {
+        padding: 0.75rem 1.25rem !important;
+    }
+    
+    .skills-center-node span {
+        font-size: 1.25rem !important;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+    
+    .skill-node {
+        min-width: 80px !important;
+        padding: 0.4rem 0.6rem !important;
+        gap: 0.4rem !important;
+    }
+    
+    .skill-node span {
+        font-size: 0.65rem !important;
+    }
+    
+    .skill-node img {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    /* Kurangi gap horizontal di mobile agar tidak terpotong */
+    .md\:gap-x-80 {
+        gap: 1rem !important;
+    }
+}
+
+
 
 /* ====== Navbar Glass ====== */
 .nav-glass {
@@ -282,36 +410,8 @@ body {
     border-color: rgba(96, 165, 250, 0.3);
 }
 
-/* ====== Glow Card (Spotlight Effect) ====== */
-.glow-card {
-    position: relative;
-}
+/* Spotlight effect disabled */
 
-.glow-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-        600px circle at var(--mouse-x) var(--mouse-y), 
-        rgba(96, 165, 250, 0.1),
-        transparent 40%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.glow-card:hover::before {
-    opacity: 1;
-}
-
-/* Elevate children above glow */
-.glow-card > * {
-    position: relative;
-    z-index: 2;
-}
 
 /* ====== Marquee ====== */
 .marquee-container {
