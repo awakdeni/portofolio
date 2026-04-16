@@ -1,19 +1,16 @@
 import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion/+esm";
 
-// ====== Initialize Lucide Icons ======
 try {
     lucide.createIcons();
 } catch (e) {
     console.error("Lucide icons failed to load:", e);
 }
 
-// ====== Current Year ======
 const yearEl = document.getElementById('currentYear');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ====== Skills Data ======
 const skills = [
-    { name: 'Next.js', icon: 'assets/skill/Next.js.png', category: 'frontend' },
+    { name: 'Next.js', icon: 'assets/skill/nextjs-icon.png', category: 'frontend' },
     { name: 'React', icon: 'assets/skill/React.png', category: 'frontend' },
     { name: 'Vue.js', icon: 'assets/skill/Vue.js.png', category: 'frontend' },
     { name: 'Nuxt JS', icon: 'assets/skill/Nuxt JS.png', category: 'frontend' },
@@ -37,9 +34,6 @@ const skills = [
     { name: 'Illustrator', icon: 'assets/skill/Adobe Illustrator.png', category: 'tools' },
 ];
 
-/**
- * Robust Reveal Logic to prevent "blank spots"
- */
 function revealElement(el, isStaggered = false, index = 0) {
     if (!el) return;
     animate(
@@ -53,154 +47,194 @@ function revealElement(el, isStaggered = false, index = 0) {
     );
 }
 
-// ====== Scroll Animations with Motion ======
-function initScrollAnimations() {
-    try {
-        // Separate individual reveals from staggered reveals
-        const reveals = document.querySelectorAll(".reveal:not(.stagger-children .reveal)");
-        reveals.forEach(el => {
-            inView(el, () => {
-                revealElement(el);
-            }, { amount: 0 });
-        });
-
-        const staggeredGroups = document.querySelectorAll(".stagger-children");
-        staggeredGroups.forEach(group => {
-            inView(group, () => {
-                const children = group.querySelectorAll(".reveal");
-                children.forEach((child, idx) => revealElement(child, true, idx));
-            }, { amount: 0 });
-        });
-
-    } catch (e) {
-        console.error("Animations failed:", e);
-        document.querySelectorAll('.reveal').forEach(el => {
-            el.style.opacity = "1";
-            el.style.transform = "translateY(0)";
-        });
-    }
-}
-
-// ====== Render Skills (Mind-Map Version) ======
 function renderSkills() {
     const leftContainer = document.getElementById('skills-left');
     const rightContainer = document.getElementById('skills-right');
     const centerNode = document.querySelector('.skills-center-node');
     if (!leftContainer || !rightContainer || !centerNode) return;
 
-    // Select skills for mind-map (6 for each side)
     const leftSkills = [
         { name: 'Next.js', icon: 'assets/skill/nextjs-icon.png' },
         { name: 'React', icon: 'assets/skill/React.png' },
         { name: 'Flutter', icon: 'assets/skill/Flutter.png' },
         { name: 'TypeScript', icon: 'assets/skill/TypeScript.png' },
-        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
         { name: 'Tailwind', icon: 'assets/skill/Tailwind CSS.png' },
+        { name: 'Vite.js', icon: 'assets/skill/Vite.js.png' },
     ];
 
     const rightSkills = [
         { name: 'Laravel', icon: 'assets/skill/Laravel.png' },
+        { name: 'PHP', icon: 'assets/skill/PHP.png' },
         { name: 'Python', icon: 'assets/skill/Python.png' },
-        { name: 'Kotlin', icon: 'assets/skill/Kotlin.png' },
         { name: 'Figma', icon: 'assets/skill/Figma.png' },
         { name: 'Bootstrap', icon: 'assets/skill/Bootstrap.png' },
         { name: 'Vue.js', icon: 'assets/skill/Vue.js.png' },
     ];
 
-
     const renderItem = (skill, side) => `
-        <div class="skill-node reveal" data-skill="${skill.name}" data-side="${side}">
-            <img src="${skill.icon}" alt="${skill.name}">
+        <div class="skill-node" data-skill="${skill.name}" data-side="${side}">
+            <img src="${skill.icon}" alt="${skill.name}" loading="lazy"
+                 onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'">
+            <span class="skill-label">${skill.name}</span>
         </div>
     `;
 
     leftContainer.innerHTML = leftSkills.map(s => renderItem(s, 'left')).join('');
     rightContainer.innerHTML = rightSkills.map(s => renderItem(s, 'right')).join('');
 
-    // Re-trigger animations for the new elements
-    setTimeout(() => {
-        // Animate them
-        const newReveals = document.querySelectorAll(".skill-node.reveal");
-        newReveals.forEach((el, idx) => {
-            animate(el, { opacity: 1, y: 0 }, { delay: idx * 0.05, duration: 0.6 });
-        });
-
-        // Initial drawing of lines - run multiple times to catch animation frames
-        drawConnections();
-        setTimeout(drawConnections, 100);
-        setTimeout(drawConnections, 300);
-        setTimeout(drawConnections, 600);
-        setTimeout(drawConnections, 1000);
-    }, 100);
+    // Wait for layout then draw
+    requestAnimationFrame(() => {
+        setTimeout(() => {
+            drawConnections();
+            startRunningLights();
+        }, 200);
+    });
 }
 
-// ====== Draw SVG Connections ======
+// Store paths for the running light animation
+let connectionPaths = [];
+let lightAnimationId = null;
+
 function drawConnections() {
     const svg = document.getElementById('skills-lines');
     const centerNode = document.querySelector('.skills-center-node');
     if (!svg || !centerNode) return;
 
-    // Clear existing lines
-    svg.innerHTML = '';
+    // Stop existing animation
+    if (lightAnimationId) {
+        cancelAnimationFrame(lightAnimationId);
+        lightAnimationId = null;
+    }
 
-    // SVG lines are now enabled for all screen sizes
-    // if (window.innerWidth < 768) return;
+    // Clear old elements (paths + particles), preserve <defs>
+    const oldElements = svg.querySelectorAll('.connection-line, .light-particle');
+    oldElements.forEach(el => el.remove());
+    connectionPaths = [];
 
     const svgRect = svg.getBoundingClientRect();
     const centerRect = centerNode.getBoundingClientRect();
 
-    // Center point of the skills center node relative to SVG
     const cx = centerRect.left - svgRect.left + centerRect.width / 2;
     const cy = centerRect.top - svgRect.top + centerRect.height / 2;
 
     const skillNodes = document.querySelectorAll('.skill-node');
-    skillNodes.forEach((node) => {
+
+    skillNodes.forEach((node, index) => {
         const nodeRect = node.getBoundingClientRect();
         const side = node.dataset.side;
 
-        // Connection point on the skill node (exact center)
         const nx = nodeRect.left - svgRect.left + nodeRect.width / 2;
         const ny = nodeRect.top - svgRect.top + nodeRect.height / 2;
 
-        // Connection point on the center node (side edges)
+        // Start from the edge of center node
         const startX = side === 'left'
             ? centerRect.left - svgRect.left
             : centerRect.right - svgRect.left;
         const startY = cy;
 
-        // Create Bezier curve
-        // The control point should move horizontal then curve
-        const cp1x = startX + (side === 'left' ? -40 : 40);
-        const cp2x = nx + (side === 'left' ? 40 : -40);
+        // Dynamic curvature based on distance
+        const dist = Math.abs(nx - startX);
+        const curvePower = Math.min(dist * 0.45, 90);
 
-        const d = `M ${startX} ${startY} C ${cp1x} ${startY}, ${cp2x} ${ny}, ${nx} ${ny}`;
+        const cp1x = startX + (side === 'left' ? -curvePower : curvePower);
+        const cp1y = startY;
+        const cp2x = nx + (side === 'left' ? curvePower * 0.6 : -curvePower * 0.6);
+        const cp2y = ny;
 
+        const d = `M ${startX} ${startY} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${nx} ${ny}`;
+
+        // Create path
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("d", d);
         path.setAttribute("class", "connection-line");
+        path.setAttribute("stroke", `url(#line-gradient-${side})`);
         path.id = `line-${node.dataset.skill.replace(/\s+/g, '-')}`;
-
         svg.appendChild(path);
 
-        // Hover effect linkage
-        node.addEventListener('mouseenter', () => path.classList.add('active'));
-        node.addEventListener('mouseleave', () => path.classList.remove('active'));
+        // Create light particle (circle with glow)
+        const particle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        particle.setAttribute("r", "3");
+        particle.setAttribute("fill", "url(#particle-gradient)");
+        particle.setAttribute("filter", "url(#glow-particle)");
+        particle.setAttribute("class", "light-particle");
+        particle.setAttribute("opacity", "0");
+        svg.appendChild(particle);
+
+        // Store for animation
+        connectionPaths.push({
+            path,
+            particle,
+            totalLength: path.getTotalLength(),
+            offset: (index / skillNodes.length) * Math.PI * 2, // stagger
+            speed: 0.4 + Math.random() * 0.3, // varied speed
+            direction: side === 'left' ? 1 : 1 // both go center->node
+        });
+
+        // Hover interactions
+        const handleEnter = () => {
+            path.classList.add('active');
+        };
+        const handleLeave = () => {
+            path.classList.remove('active');
+        };
+
+        node.addEventListener('mouseenter', handleEnter);
+        node.addEventListener('mouseleave', handleLeave);
+        node.addEventListener('touchstart', handleEnter, { passive: true });
+        node.addEventListener('touchend', () => setTimeout(handleLeave, 1500), { passive: true });
     });
 }
 
-// Window resize handler for connections
+// Animate running light particles along each path
+function startRunningLights() {
+    if (connectionPaths.length === 0) return;
+
+    let time = 0;
+
+    function animateParticles() {
+        time += 0.008;
+
+        connectionPaths.forEach((item) => {
+            const { path, particle, totalLength, offset, speed } = item;
+
+            // Sine wave for smooth back-and-forth, staggered per line
+            const progress = (Math.sin(time * speed * 2 + offset) + 1) / 2;
+            const point = path.getPointAtLength(progress * totalLength);
+
+            particle.setAttribute("cx", point.x);
+            particle.setAttribute("cy", point.y);
+
+            // Fade in/out near endpoints
+            const edgeDist = Math.min(progress, 1 - progress);
+            const alpha = Math.min(edgeDist * 5, 0.85);
+            particle.setAttribute("opacity", alpha);
+
+            // Slightly vary radius for pulse effect
+            const r = 2.5 + Math.sin(time * 4 + offset) * 1;
+            particle.setAttribute("r", r);
+        });
+
+        lightAnimationId = requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+}
+
+// Debounced resize handler
+let resizeTimeout;
 window.addEventListener('resize', () => {
-    requestAnimationFrame(drawConnections);
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        drawConnections();
+        startRunningLights();
+    }, 150);
 });
 
-// Update window.filterSkills to do nothing or fallback
 window.filterSkills = (category) => {
-    // We can either keep grid for filters or just scroll to skills
     console.log("Filters disabled in Mind-Map view");
 };
 
 
-// ====== Navbar Scroll Effect ======
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
     if (!navbar) return;
@@ -219,7 +253,6 @@ window.addEventListener('scroll', () => {
     });
 }, { passive: true });
 
-// ====== Mobile Menu ======
 const mobileToggle = document.getElementById('mobileToggle');
 const mobileMenu = document.getElementById('mobileMenu');
 const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
@@ -260,7 +293,6 @@ document.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.addEventListener('click', closeMobileMenu);
 });
 
-// ====== Typing Effect ======
 const roles = ['Fullstack Developer', 'UI/UX Enthusiast', 'Web Artisan', 'Problem Solver'];
 let roleIndex = 0;
 let charIndex = 0;
@@ -290,24 +322,15 @@ function typeRole() {
     setTimeout(typeRole, speed);
 }
 
-// ====== Interactive Spotlight & Magnetic ======
 function initInteractiveUI() {
-    // 1. Glow Cards (Spotlight)
-    document.addEventListener("mousemove", (e) => {
-        document.querySelectorAll(".glow-card").forEach(card => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-            card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-        });
-    });
 
-    // 2. Magnetic Elements
     document.querySelectorAll(".magnetic").forEach(el => {
         el.addEventListener("mousemove", (e) => {
+            if (window.innerWidth < 768) return;
             const rect = el.getBoundingClientRect();
             const centerX = rect.left + rect.width / 2;
             const centerY = rect.top + rect.height / 2;
-            const maxDist = 15; // Strength of the magnetic pull
+            const maxDist = 15;
 
             const distX = ((e.clientX - centerX) / (rect.width / 2)) * maxDist;
             const distY = ((e.clientY - centerY) / (rect.height / 2)) * maxDist;
@@ -317,65 +340,57 @@ function initInteractiveUI() {
 
         el.addEventListener("mouseleave", () => {
             el.style.transform = `translate(0px, 0px)`;
-            // Wait for transition to reset the element
             setTimeout(() => {
                 el.style.transform = '';
             }, 300);
         });
     });
 
-    // 3. Parallax Images
-    window.addEventListener("scroll", () => {
-        requestAnimationFrame(() => {
-            document.querySelectorAll(".parallax-img").forEach(img => {
-                const speed = parseFloat(img.getAttribute("data-speed")) || 0.1;
-                const rect = img.parentElement.getBoundingClientRect();
+}
 
-                // Only process visible elements
-                if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-                    const centerOffset = window.innerHeight / 2 - (rect.top + rect.height / 2);
-                    img.style.transform = `translateY(${centerOffset * speed}px) scale(1.1)`; // Maintain scale for hover effect
-                }
-            });
+function initImageModal() {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.getElementById('closeModal');
+    const triggers = document.querySelectorAll('.modal-trigger');
+
+    if (!modal || !modalImg) return;
+
+    triggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const img = trigger.querySelector('img');
+            if (img) {
+                modalImg.src = img.src;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
         });
-    }, { passive: true });
+    });
 
-    // 4. 3D Tilt Effect for Project Cards
-    document.querySelectorAll(".project-card").forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const mouseX = e.clientX - rect.left;
-            const mouseY = e.clientY - rect.top;
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    };
 
-            // Limit the maximum tilt angle (in degrees)
-            const maxRotation = 10;
-            const rotateY = ((mouseX - centerX) / centerX) * maxRotation;
-            const rotateX = -((mouseY - centerY) / centerY) * maxRotation;
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
 
-            // Use extremely fast transition for real-time tracking
-            card.style.transition = 'transform 0.1s ease-out';
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-            // Restore native slow transition for smooth snap back to origin
-            card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-        });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
     });
 }
 
-// ====== Initial Render ======
 function init() {
     renderSkills();
     typeRole();
-    initScrollAnimations();
     initInteractiveUI();
     initParticles();
+    initImageModal();
 
-    // Force reveal Hero instantly
     document.querySelectorAll("#hero .reveal").forEach(el => {
         el.style.opacity = "1";
         el.style.transform = "translateY(0)";
@@ -388,7 +403,6 @@ if (document.readyState === 'loading') {
     init();
 }
 
-// ====== Smooth Scroll ======
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -401,7 +415,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ====== Particle Animation (Coding Nodes / Galaxy) ======
 function initParticles() {
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
@@ -413,14 +426,12 @@ function initParticles() {
     let columns = Math.floor(width / fontSize);
     let drops = [];
 
-    // Initialize drops
     for (let x = 0; x < columns; x++) {
         drops[x] = Math.random() * -100;
     }
 
     const characters = '01{}[]/<>?;:!@#$%^&*()_+-=';
 
-    // Resize handler
     window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = document.getElementById('hero').offsetHeight;
@@ -436,7 +447,6 @@ function initParticles() {
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < drops.length; i++) {
-            // Draw a trail for each drop
             const trailLength = 12;
             for (let j = 0; j < trailLength; j++) {
                 const textY = (drops[i] - j) * fontSize;
@@ -459,7 +469,7 @@ function initParticles() {
             if (drops[i] * fontSize > height && Math.random() > 0.98) {
                 drops[i] = 0;
             }
-            drops[i] += 0.8; // Falling speed
+            drops[i] += 0.8;
         }
         requestAnimationFrame(animateMatrix);
     }

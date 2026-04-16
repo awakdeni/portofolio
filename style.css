@@ -1,9 +1,3 @@
-/* ============================
-   Portfolio - Muhammad Deni Akbar
-   Main Stylesheet
-   ============================ */
-
-/* ====== Reset ====== */
 * {
     margin: 0;
     padding: 0;
@@ -17,7 +11,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ====== Custom Scrollbar ====== */
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -35,7 +28,6 @@ body {
     background: #3a3a5e;
 }
 
-/* ====== Noise Texture Overlay ====== */
 .noise-overlay {
     position: fixed;
     top: 0;
@@ -48,7 +40,6 @@ body {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-/* ====== Gradient Mesh Background ====== */
 .gradient-mesh {
     position: fixed;
     top: 0;
@@ -81,101 +72,144 @@ body {
     border-radius: 50%;
 }
 
-/* ====== Reveal Animation (Initial States) ====== */
-/* Only hide if JS is confirmed to be running */
-.js .reveal, 
-.js .skill-card {
-    opacity: 0;
-    transform: translateY(20px);
-    will-change: transform, opacity;
+.reveal,
+.skill-card {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-/* Hero should be visible immediately for better LCP */
 .js #hero .reveal {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Redundant CSS transitions removed - handled by Motion JS */
+/* ====== SKILLS MINDMAP ====== */
 
-.skills-center-node span {
-    font-weight: 600 !important;
-    letter-spacing: normal;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
-.skill-card {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.skill-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(96, 165, 250, 0.3);
-}
-
-/* ====== Mind-Map Tech Stack ====== */
 .skills-mindmap-container {
     perspective: 1200px;
+    overflow: visible;
 }
 
 .skills-center-node {
     position: relative;
     z-index: 10;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 15, 26, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    box-shadow:
+        0 0 40px rgba(96, 165, 250, 0.06),
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skills-center-node::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+            rgba(96, 165, 250, 0.2),
+            rgba(139, 92, 246, 0.1),
+            rgba(96, 165, 250, 0.05),
+            rgba(139, 92, 246, 0.15));
+    z-index: -1;
+    opacity: 0.6;
+    background-size: 300% 300%;
+    animation: borderShimmer 6s ease-in-out infinite;
+}
+
+@keyframes borderShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.skills-center-node:hover {
+    border-color: rgba(96, 165, 250, 0.3);
+    box-shadow:
+        0 0 60px rgba(96, 165, 250, 0.1),
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: scale(1.03);
 }
 
 .skills-center-node span {
     font-weight: 600 !important;
-    letter-spacing: normal;
+    letter-spacing: 0.05em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
-
+/* Skill Node */
 .skill-node {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 64px;
     height: 64px;
-    background: transparent;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
-    z-index: 5;
+    z-index: 10;
     cursor: pointer;
 }
 
 .skill-node:hover {
-    transform: scale(1.25);
+    transform: translateY(-4px) scale(1.15);
+    background: rgba(96, 165, 250, 0.06);
+    border-color: rgba(96, 165, 250, 0.2);
+    box-shadow: 0 8px 25px rgba(96, 165, 250, 0.12);
 }
 
 .skill-node img {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
-    filter: opacity(0.8) drop-shadow(0 0 10px rgba(96, 165, 250, 0));
-    transition: all 0.3s ease;
+    filter: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-node:hover img {
-    filter: opacity(1) drop-shadow(0 0 15px rgba(96, 165, 250, 0.4));
+    filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.5));
 }
 
-.skill-node span {
-    font-size: 0.875rem;
+/* Skill Label Tooltip */
+.skill-label {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    font-size: 0.625rem;
+    font-family: 'JetBrains Mono', monospace;
     font-weight: 500;
-    color: #acacbe;
-    transition: color 0.3s ease;
+    color: #93c5fd;
+    background: rgba(8, 8, 15, 0.9);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 30;
 }
 
-.skill-node:hover span {
-    color: #fff;
+.skill-node:hover .skill-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
+.social-icon,
+.skill-node {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    outline: none;
+}
 
-
-/* Connections SVG */
+/* Connection Lines */
 #skills-lines {
     pointer-events: none;
     overflow: visible;
@@ -183,61 +217,77 @@ body {
 
 .connection-line {
     fill: none;
-    stroke: rgba(96, 165, 250, 0.15);
     stroke-width: 1.5;
     stroke-linecap: round;
-    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    opacity: 0.4;
+    transition: opacity 0.4s ease, stroke-width 0.4s ease;
 }
 
-.skill-node:hover + .connection-line,
-#skills-lines path.active {
-    stroke: rgba(96, 165, 250, 0.8);
+.connection-line.active {
+    opacity: 1;
     stroke-width: 2.5;
 }
 
+/* Running Light Particle */
+.light-particle {
+    pointer-events: none;
+}
 
+/* ====== SKILLS RESPONSIVE ====== */
 
-/* Responsivitas - Paksa Horisontal */
-@media (max-width: 768px) {
-    .skills-mindmap-container {
-        padding: 2rem 0.5rem !important;
-        min-height: 450px !important;
-    }
-    
-    .skills-center-node {
-        padding: 0.75rem 1.25rem !important;
-    }
-    
-    .skills-center-node span {
-        font-size: 1.25rem !important;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-    }
-    
+@media (min-width: 1025px) {
     .skill-node {
-        min-width: 80px !important;
-        padding: 0.4rem 0.6rem !important;
-        gap: 0.4rem !important;
+        width: 72px;
+        height: 72px;
     }
-    
-    .skill-node span {
-        font-size: 0.65rem !important;
-    }
-    
     .skill-node img {
-        width: 14px !important;
-        height: 14px !important;
+        width: 42px;
+        height: 42px;
     }
+}
 
-    /* Kurangi gap horizontal di mobile agar tidak terpotong */
-    .md\:gap-x-80 {
-        gap: 1rem !important;
+@media (max-width: 768px) {
+    .skill-node {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+    .skill-node img {
+        width: 26px;
+        height: 26px;
+    }
+    .skills-center-node {
+        padding: 0.6rem 1.2rem !important;
+    }
+    .skill-label {
+        font-size: 0.5rem;
+        bottom: -20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill-node {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+    .skill-node img {
+        width: 22px;
+        height: 22px;
+    }
+    .skills-center-node {
+        padding: 0.4rem 0.8rem !important;
+    }
+    .skills-center-node span {
+        font-size: 0.875rem !important;
+    }
+    .skill-label {
+        display: none;
     }
 }
 
 
 
-/* ====== Navbar Glass ====== */
 .nav-glass {
     background: rgba(8, 8, 15, 0.75);
     backdrop-filter: blur(20px);
@@ -250,7 +300,6 @@ body {
     border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
-/* ====== Nav Link Underline Effect ====== */
 .nav-link {
     position: relative;
 }
@@ -271,7 +320,6 @@ body {
     width: 100%;
 }
 
-/* ====== Profile Image Ring ====== */
 .profile-ring {
     position: relative;
 }
@@ -286,13 +334,11 @@ body {
     opacity: 0.5;
 }
 
-/* ====== Section Divider ====== */
 .section-divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.15), transparent);
 }
 
-/* ====== Cursor Blink ====== */
 .cursor-blink {
     animation: blink 1s step-end infinite;
 }
@@ -303,7 +349,6 @@ body {
     }
 }
 
-/* ====== Floating Animation ====== */
 .float {
     animation: float 6s ease-in-out infinite;
 }
@@ -320,7 +365,6 @@ body {
     }
 }
 
-/* ====== Social Icon Hover ====== */
 .social-icon {
     transition: color 0.3s ease, transform 0.3s ease;
 }
@@ -330,14 +374,12 @@ body {
     transform: translateY(-2px);
 }
 
-/* ====== Map Container ====== */
 .map-container {
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* ====== Mobile Menu ====== */
 .mobile-menu {
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -359,13 +401,23 @@ body {
     transform: translateX(0);
 }
 
-.mobile-nav-link:nth-child(1) { transition-delay: 0.1s; }
-.mobile-nav-link:nth-child(2) { transition-delay: 0.15s; }
-.mobile-nav-link:nth-child(3) { transition-delay: 0.2s; }
-.mobile-nav-link:nth-child(4) { transition-delay: 0.25s; }
+.mobile-nav-link:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.mobile-nav-link:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.mobile-nav-link:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.mobile-nav-link:nth-child(4) {
+    transition-delay: 0.25s;
+}
 
 
-/* ====== Responsive Adjustments ====== */
 @media (max-width: 640px) {
     section {
         padding-top: 5rem !important;
@@ -392,28 +444,56 @@ body {
     }
 }
 
-/* ====== Typing Effect ====== */
 .typed-text::after {
     content: '|';
     color: #60a5fa;
     animation: blink 1s step-end infinite;
 }
 
-/* ====== Project Card ====== */
 .project-card {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.3s ease;
+    background: rgba(15, 15, 26, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(96, 165, 250, 0.3);
+    background: rgba(20, 20, 35, 0.5);
+    border-color: rgba(96, 165, 250, 0.2);
+    box-shadow:
+        0 20px 40px -15px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
-/* Spotlight effect disabled */
+.modal-trigger {
+    transition: filter 0.3s ease;
+}
+
+.modal-trigger:hover {
+    filter: brightness(1.1);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#imageModal:not(.hidden) img {
+    animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 
-/* ====== Marquee ====== */
 .marquee-container {
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
@@ -424,53 +504,40 @@ body {
 }
 
 @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-33.33%); }
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-33.33%);
+    }
 }
 
-/* ====== Parallax container ====== */
 .parallax-container {
     perspective: 1000px;
 }
 
 .parallax-img {
-    height: 120%; /* Extra height to allow scrolling without revealing edge */
+    height: 120%;
     top: -10%;
     position: absolute;
 }
 
-/* ====== Magnetic Elements ====== */
 .magnetic {
     display: inline-flex;
     transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
     will-change: transform;
 }
 
-/* ====== Button Primary ====== */
 .btn-primary {
     position: relative;
     overflow: hidden;
 }
 
-.btn-primary::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transform: translateX(-100%);
-    transition: transform 0.5s ease;
-}
-
-.btn-primary:hover::after {
-    transform: translateX(100%);
-}
-
-/* ====== Section Scroll Offset ====== */
 section[id] {
     scroll-margin-top: 80px;
 }
 
-/* ====== Category Pill ====== */
 .category-pill {
     transition: all 0.3s ease;
 }
